@@ -303,6 +303,11 @@ for idx, (region, fn, title, detail, src) in enumerate(PANELS):
     fn(x + 1, y + 1, w - 2, 66)
     d.rectangle([x + 1, y + 1, x + 118, y + 15], fill=NAVY)
     d.text((x + 6, y + 3), region, font=font(FB, 8), fill=WHITE)
+    # Navy badge behind the story number, matching the region badge: the
+    # number was drawn in white straight onto light scene skies (e.g. the
+    # pale-blue tariffs sky), where it was nearly invisible, breaking the
+    # 1-12 cross-reference to the world-map dots.
+    d.rectangle([x + w - 31, y + 1, x + w - 1, y + 15], fill=NAVY)
     d.text((x + w - 26, y + 3), str(idx + 2), font=font(FB, 10), fill=WHITE)
     ty = y + 71
     for ln in wrap(d, title, tf, w - 12)[:2]:
